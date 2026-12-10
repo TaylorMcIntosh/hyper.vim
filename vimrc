@@ -24,7 +24,7 @@ set scrolloff=8         " # Of Lines Between Cursor And Edge While Scrolling
 set sidescrolloff=8     " Same As Above Though Horizontal
 
 set fillchars+=eob:\    " Removes ~ on file lines
-set showtabline=1
+set showtabline=1       " Makes Tabs Look Better
 set tabline=%!ui#MinimalTabLine()
 
 " Status Bar
