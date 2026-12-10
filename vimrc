@@ -73,6 +73,22 @@ let g:netrw_liststyle = 3       " Use clean tree style
 
 " REMAPS "
 
+let mapleader=' '
+
+" Cicle Through Pages [ <Leader> 1 - 9 ]
+for n in range(1, 9)
+    execute 'nnoremap <silent> <leader>' . n . ' ' . n . 'gt'
+endfor
+nnoremap <silent> <leader>0 :tablast<CR>
+
+" Open & Close Pages
+nnoremap <C-p> :tabnew<CR>
+inoremap <C-p> <ESC>:tabnew<CR>
+vnoremap <C-p> <ESC>:tabnew<CR>
+nnoremap <C-c> :tabc<CR>
+inoremap <C-c> <ESC>:tabc<CR>
+vnoremap <C-c> <ESC>:tabc<CR>
+
 " Move Lines Up or Down [ Ctrl + Alt + ArrowKey ]
 nnoremap <A-C-Down> :m .+1<CR>==
 inoremap <A-C-Down> <esc>:m .+1<CR>==gi
@@ -92,6 +108,8 @@ tnoremap <C-t> exit<CR>
 
 " Toggle Explore Menu [ Ctrl + a ]
 nnoremap <C-a> :Lexplore<CR>
+inoremap <C-a> :Lexplore<CR>
+vnoremap <C-a> :Lexplore<CR>
 
 " Tab Completion
 inoremap <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1 ? "\<C-n>" : "\<C-y>") : "\<Tab>"
@@ -102,7 +120,7 @@ inoremap <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1 ? "\<C-n
 
 " Tree -> Open Left Pane On Enter & New Tab
 autocmd VimEnter,TabNew * Lexplore | wincmd p
-autocmd WinEnter * if winnr('$') == 1 && getbufvar(winbufnr(winnr()), "&filetype") == "netrw" | q | endif
+autocmd WinEnter * call timer_start(0, {-> netrw_ext#CloseNetrw()})
 
 " Auto Tab Completion
 autocmd InsertCharPre * call autoplete#AutoTabComplete()    

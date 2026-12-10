@@ -13,10 +13,20 @@ function! netrw_ext#CreateFileInMain()
         call writefile([], l:fullpath)
     endif
 
-    if &filetype ==# 'netrw'    " Updates Lexplore menu
+    if &filetype ==# 'netrw'
         call netrw#LocalBrowseCheck(l:dir)
     endif
 
     wincmd l
     execute 'edit ' . fnameescape(l:dir . '/' . l:fname)
+endfunction
+
+function! netrw_ext#CloseNetrw() abort
+    if winnr('$') == 1 && &filetype ==# 'netrw'
+        if tabpagenr('$') > 1
+            tabclose
+        else
+            quit
+        endif
+    endif
 endfunction
