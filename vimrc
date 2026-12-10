@@ -63,15 +63,21 @@ let g:netrw_liststyle = 3       " Use clean tree style
 
 "set foldmethod=expr
 
+" REMAPS "
 
+" Toggle Explore Menu
+nnoremap <C-a> :Lexplore<CR>
+
+" Tab Completion
+inoremap <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1 ? "\<C-n>" : "\<C-y>") : "\<Tab>"
 
 " AUTO COMMANDS "
 augroup NativeSnippets
 	autocmd!
 
     " Tree
-    "autocmd VimEnter,TabNew * Lexplore | wincmd p
-    "autocmd WinEnter * if winnr('$') == 1 && getbufvar(winbufnr(winnr()), "&filetype") == "netrw" | q | endif
+    autocmd VimEnter,TabNew * Lexplore | wincmd p
+    autocmd WinEnter * if winnr('$') == 1 && getbufvar(winbufnr(winnr()), "&filetype") == "netrw" | q | endif
 
     " Auto Complete
     autocmd InsertCharPre * call autoplete#AutoTabComplete()    
