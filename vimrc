@@ -17,8 +17,8 @@ set history=100         " Command History
 set number              " Line Numbers
 set relativenumber      " Show Relative Line Number
 set numberwidth=3       " Line Number Column Width
-"set cursorline          " Highlight Selected Line
-"set culopt=number       " How Selected Line is Highlighted [ number, line, screenline, both ]
+set cursorline          " Highlight Selected Line
+set culopt=number       " How Selected Line is Highlighted [ number, line, screenline, both ]
 set nowrap              " Prevent Text From Wrapping to New Line
 set termguicolors       " Set Termgui Colors
 
