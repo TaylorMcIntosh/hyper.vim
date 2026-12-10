@@ -70,7 +70,8 @@ set omnifunc=syntaxcomplete#Complete
 
 " Netrw Config
 let g:netrw_banner = 0          " Remove top banner in explore
-let g:netrw_browse_split = 4    " Open files in right window
+"let g:netrw_browse_split = 4    " Open files in right window
+"let g:netrw_chgwin = 2          " Open filed in right menu with terminal
 let g:netrw_winsize = 15        " Set sidebar to 25% of screen
 let g:netrw_liststyle = 3       " Use clean tree style
 
@@ -129,6 +130,8 @@ autocmd InsertCharPre * call autoplete#AutoTabComplete()
  
 " New File -> Opens New File In Main Window
 autocmd FileType netrw nnoremap <buffer> % :call netrw_ext#CreateFileInMain()<CR>
+autocmd FileType netrw let g:netrw_chgwin = 2
+autocmd BufLeave * if &filetype ==# 'netrw' | let g:netrw_chgwin = 2 | endif
 
 " Auto Close Brackets
 autocmd FileType * inoremap <buffer> { {}<left>
