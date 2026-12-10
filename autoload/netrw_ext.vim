@@ -1,11 +1,13 @@
 " When a new file is created, create it in the main window
-function! netrw_ext#CreateFileInMain()
-    let l:file = netrw#Call('NetrwBrowseChgDir', 1, netrw#Call('NetrwGetWord'))
-    if empty(l:file) || isdirectory(l:file)
-        return
-    endif
-
-    let l:main_win = 0
+" TODO : Add Auto Update In Tree
+function! netrw_ext#CreateFileInMain() abort
+  let l:dir = get(b:, 'netrw_curdir', getcwd())
+  let l:fname = input('New file in ' . fnamemodify(l:dir, ':t') . '/: ')
+  if empty(l:fname)
+    return
+  endif
+ 
+  let l:main_win = 0
     for l:w in range(1, winnr('$'))
         let l:b = winbufnr(l:w)
         if getbufvar(l:b, '&buftype') ==# '' && getbufvar(l:b, '&filetype') !=# 'netrw'
@@ -19,7 +21,9 @@ function! netrw_ext#CreateFileInMain()
     else
         rightbelow vnew
     endif
+
     execute 'edit ' . fnameescape(l:dir . '/' . l:fname)
+    execute 'w'
 endfunction
 
 " Safely Close Explore Window On Quit 

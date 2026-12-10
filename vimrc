@@ -21,9 +21,11 @@ set termguicolors       " Set Termgui Colors
 set cursorline          " Cursor Line Highlighting
 set cursorlineopt=number" Cursor Line Options
 set scrolloff=8         " # Of Lines Between Cursor And Edge While Scrolling
-set sidescrolloff=8
+set sidescrolloff=8     " Same As Above Though Horizontal
 
 set fillchars+=eob:\    " Removes ~ on file lines
+set showtabline=1
+set tabline=%!ui#MinimalTabLine()
 
 " Status Bar
 set fillchars+=vert:│   " Vertical Divder Character
@@ -146,6 +148,11 @@ autocmd VimEnter,ColorScheme * highlight! link Pmenu IncSearch
 autocmd VimEnter,ColorScheme * highlight! link PmenuSel MatchParen
 autocmd VimEnter,ColorScheme * highlight! link PmenuSbar IncSearch
 autocmd VimEnter,ColorScheme * highlight! link PmenuThumb IncSearch
+
+" Change Tabs To Be Quieter
+autocmd VimEnter,ColorScheme * highlight TabLineSel  cterm=bold gui=bold ctermfg=255 ctermbg=NONE guifg=#ffffff guibg=NONE
+autocmd VimEnter,ColorScheme * highlight TabLine     cterm=NONE gui=NONE ctermfg=242 ctermbg=NONE guifg=#666666 guibg=NONE
+autocmd VimEnter,ColorScheme * highlight TabLineFill cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
 
 " Status Line
 autocmd TerminalOpen * setlocal statusline=\ TERMINAL\ 
