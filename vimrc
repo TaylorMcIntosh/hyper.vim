@@ -16,16 +16,25 @@ set history=100         " Command History
 set number              " Line Numbers
 set relativenumber      " Show Relative Line Number
 set numberwidth=3       " Line Number Column Width
-set cursorline          " Highlight Selected Line
-set culopt=number       " How Selected Line is Highlighted [ number, line, screenline, both ]
 set nowrap              " Prevent Text From Wrapping to New Line
 set termguicolors       " Set Termgui Colors
+set cursorline          " Cursor Line Highlighting
+set cursorlineopt=number" Cursor Line Options
+set scrolloff=8         " # Of Lines Between Cursor And Edge While Scrolling
+set sidescrolloff=8
 
-" Hidden
-set noshowcmd           " Hide Incomplete Commands, Counts, & V mode selection sizes
-set noruler             " Hide Row / Column
-set laststatus=0        " Hide The Status Bar
-"set noshowmode          " Hide Default Mode Indicators [ -- INSERT -- ]
+set fillchars+=eob:\    " Removes ~ on file lines
+
+" Status Bar
+set fillchars+=vert:│   " Vertical Divder Character
+set fillchars+=stl:─    " Horizontal Divider Character
+set fillchars+=stlnc:─  " Horizontal Divider Character 
+set laststatus=2        " Status Bar 
+set statusline=[%{toupper(mode())}]%m%r\ %t\ 
+set noshowcmd           " Do Not Show Typed Commands
+set noshowmode          " Do Not Show Mode
+set noruler             " Do Not Show Line
+set shortmess+=FWIsc    " Do Not Show File Edit or Write
 
 " Syntax Highlighting, Spelling
 set hlsearch            " Highlight Last Search Pattern
@@ -48,6 +57,7 @@ set nowrapscan          " Stops Search Options From Wrapping
 set showmatch           " Brief Jump To Opening Bracket When Closing Bracket Is Typed
 set matchtime=2         " Time Of Jump
 set path+=**            " Fuzzy Finding
+
 set wildmenu            " Visual Menu For Tab Completion
 set wildoptions=pum     " Wildmenu -> To Vertical Menu
 set wildignorecase      " Wildmenu -> Ignores Case
@@ -57,7 +67,7 @@ set wildcharm=<c-z>     " Wildmenu -> Regex To Allow Tab Completion In Mappings
 " Compeltion UI
 set completeopt+=menuone,noinsert,noselect
 set completeopt-=preview
-set shortmess+=Ic
+set pumheight=10
 set omnifunc=syntaxcomplete#Complete
 
 " TODO : Implement Folding
@@ -66,15 +76,21 @@ set omnifunc=syntaxcomplete#Complete
 
 
 
+" HIGHLIGHTING
+highlight VertSplit cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
+highlight StatusLine cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
+highlight StatusLineNC cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
+highlight StatusLineTerm cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
+highlight StatusLineTermNC cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
+
 " CONFIGURATION "
 
 " Netrw Config
 let g:netrw_banner = 0          " Remove top banner in explore
-"let g:netrw_browse_split = 4    " Open files in right window
-"let g:netrw_chgwin = 2          " Open filed in right menu with terminal
-let g:netrw_winsize = 15        " Set sidebar to 25% of screen
+let g:netrw_winsize = -18       " Explore Menu Width
 let g:netrw_liststyle = 3       " Use clean tree style
-
+let g:netrw_list_hide = '\(^\|\s\s\)\zs\.\S\+,\.swp$,\.swo$'
+let g:netrw_hide = 1
 
 
 " REMAPS "
@@ -120,6 +136,21 @@ inoremap <silent> <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1
 
 
 " AUTO COMMANDS "
+
+" Change Line Numbers To Be Quieter
+autocmd VimEnter * highlight! link LineNr Normal
+autocmd VimEnter * highlight! link CursorLineNr BoldItalic
+
+" Change Pmenu To Be Quieter
+autocmd VimEnter,ColorScheme * highlight! link Pmenu IncSearch
+autocmd VimEnter,ColorScheme * highlight! link PmenuSel MatchParen
+autocmd VimEnter,ColorScheme * highlight! link PmenuSbar IncSearch
+autocmd VimEnter,ColorScheme * highlight! link PmenuThumb IncSearch
+
+" Status Line
+autocmd TerminalOpen * setlocal statusline=\ TERMINAL\ 
+autocmd FileType netrw setlocal statusline=\ 
+autocmd BufWritePost * redraw | echo "Saved: " . expand('%:t')
 
 " Tree -> Open Left Pane On Enter & New Tab
 autocmd VimEnter,TabNew * Lexplore | wincmd p
