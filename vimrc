@@ -50,4 +50,3 @@ set wildcharm=<c-z>     " Wildmenu -> Regex To Allow Tab Completion In Mappings
 " TODO : Implement Folding
 
 "set foldmethod=expr
-
