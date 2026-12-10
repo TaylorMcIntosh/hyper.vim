@@ -1,4 +1,5 @@
-
+filetype plugin indent on
+syntax on
 
 " SETTINGS "
 
@@ -20,7 +21,6 @@ set nowrap              " Prevent Text From Wrapping to New Line
 set termguicolors       " Set Termgui Colors
 
 " Syntax Highlighting, Spelling
-set syntax              " Syntax Highlighting
 set hlsearch            " Highlight Last Search Pattern
 set spelllang=en        " Spell Check
 set spellsuggest=best,8 " Method & Amount of Spell Check Options
@@ -47,6 +47,44 @@ set wildignorecase      " Wildmenu -> Ignores Case
 set wildignore=*/.git/* " Wildmenu -> Directories To Ignore
 set wildcharm=<c-z>     " Wildmenu -> Regex To Allow Tab Completion In Mappings
 
+" Compeltion UI
+set completeopt+=menuone,noinsert,noselect
+set completeopt-=preview
+set shortmess+=Ic
+set omnifunc=syntaxcomplete#Complete
+
+" Netrw Config
+let g:netrw_banner = 0          " Remove top banner in explore
+let g:netrw_browse_split = 4    " Open files in right window
+let g:netrw_winsize = 15        " Set sidebar to 25% of screen
+let g:netrw_liststyle = 3       " Use clean tree style
+
 " TODO : Implement Folding
 
 "set foldmethod=expr
+
+
+
+" AUTO COMMANDS "
+augroup NativeSnippets
+	autocmd!
+
+    " Tree
+    "autocmd VimEnter,TabNew * Lexplore | wincmd p
+    "autocmd WinEnter * if winnr('$') == 1 && getbufvar(winbufnr(winnr()), "&filetype") == "netrw" | q | endif
+
+    " Auto Complete
+    autocmd InsertCharPre * call autoplete#AutoTabComplete()    
+ 
+    " New File
+    autocmd FileType netrw nnoremap <buffer> % :call NetrwCreateInMain()<CR>
+
+    " Auto Close Brackets
+    autocmd FileType * inoremap <buffer> { {}<left>
+    autocmd FileType * inoremap <buffer> [ []<left>
+    autocmd FileType * inoremap <buffer> ( ()<left>
+    autocmd FileType * inoremap <buffer> < <><left>
+    autocmd FileType * inoremap <buffer> " ""<left>
+    autocmd FileType * inoremap <buffer> ' ''<left>
+    autocmd FileType * inoremap <buffer> ` ``<left>
+augroup END

@@ -1,0 +1,12 @@
+let g:netrw_dirhistmax  =10
+let g:netrw_dirhistcnt =0
+let g:netrw_dirhist_0='/home/taylormci/.vim'
+let g:netrw_dirhist_9='/home/taylormci'
+let g:netrw_dirhist_8='/home/taylormci/.vim/autoload'
+let g:netrw_dirhist_7='/home/taylormci/.vim'
+let g:netrw_dirhist_6='/home/taylormci'
+let g:netrw_dirhist_5='/home/taylormci/.vim/autoload'
+let g:netrw_dirhist_4='/home/taylormci/.vim'
+let g:netrw_dirhist_3='/home/taylormci'
+let g:netrw_dirhist_2='/home/taylormci/.vim'
+let g:netrw_dirhist_1='/home/taylormci'
