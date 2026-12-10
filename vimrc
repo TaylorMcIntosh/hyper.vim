@@ -1,6 +1,8 @@
 filetype plugin indent on
 syntax on
 
+
+
 " SETTINGS "
 
 " Misc
@@ -53,44 +55,66 @@ set completeopt-=preview
 set shortmess+=Ic
 set omnifunc=syntaxcomplete#Complete
 
+" TODO : Implement Folding
+
+"set foldmethod=expr
+
+
+
+" CONFIGURATION "
+
 " Netrw Config
 let g:netrw_banner = 0          " Remove top banner in explore
 let g:netrw_browse_split = 4    " Open files in right window
 let g:netrw_winsize = 15        " Set sidebar to 25% of screen
 let g:netrw_liststyle = 3       " Use clean tree style
 
-" TODO : Implement Folding
 
-"set foldmethod=expr
 
 " REMAPS "
 
-" Toggle Explore Menu
+" Move Lines Up or Down [ Ctrl + Alt + ArrowKey ]
+nnoremap <A-C-Down> :m .+1<CR>==
+inoremap <A-C-Down> <esc>:m .+1<CR>==gi
+vnoremap <A-C-Down> :m '>+1<CR>gv=gv
+nnoremap <A-C-Up>   :m .-2<CR>==
+inoremap <A-C-Up>   <esc>:m .-2<CR>==gi
+vnoremap <A-C-Up>   :m '<-2<CR>gv=gv
+
+" Save [ Ctrl + s ]
+nnoremap <C-s> :w<CR>
+inoremap <C-s> <esc>:w<CR>i
+vnoremap <C-s> <esc>:w<CR>v
+
+" Toggle Terminal [ Ctrl + t ]
+nnoremap <C-t> :below term ++rows=10<CR>
+tnoremap <C-t> exit<CR>
+
+" Toggle Explore Menu [ Ctrl + a ]
 nnoremap <C-a> :Lexplore<CR>
 
 " Tab Completion
 inoremap <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1 ? "\<C-n>" : "\<C-y>") : "\<Tab>"
 
+
+
 " AUTO COMMANDS "
-augroup NativeSnippets
-	autocmd!
 
-    " Tree
-    autocmd VimEnter,TabNew * Lexplore | wincmd p
-    autocmd WinEnter * if winnr('$') == 1 && getbufvar(winbufnr(winnr()), "&filetype") == "netrw" | q | endif
+" Tree -> Open Left Pane On Enter & New Tab
+autocmd VimEnter,TabNew * Lexplore | wincmd p
+autocmd WinEnter * if winnr('$') == 1 && getbufvar(winbufnr(winnr()), "&filetype") == "netrw" | q | endif
 
-    " Auto Complete
-    autocmd InsertCharPre * call autoplete#AutoTabComplete()    
+" Auto Tab Completion
+autocmd InsertCharPre * call autoplete#AutoTabComplete()    
  
-    " New File
-    autocmd FileType netrw nnoremap <buffer> % :call NetrwCreateInMain()<CR>
+" New File -> Opens New File In Main Window
+autocmd FileType netrw nnoremap <buffer> % :call NetrwCreateInMain()<CR>
 
-    " Auto Close Brackets
-    autocmd FileType * inoremap <buffer> { {}<left>
-    autocmd FileType * inoremap <buffer> [ []<left>
-    autocmd FileType * inoremap <buffer> ( ()<left>
-    autocmd FileType * inoremap <buffer> < <><left>
-    autocmd FileType * inoremap <buffer> " ""<left>
-    autocmd FileType * inoremap <buffer> ' ''<left>
-    autocmd FileType * inoremap <buffer> ` ``<left>
-augroup END
+" Auto Close Brackets
+autocmd FileType * inoremap <buffer> { {}<left>
+autocmd FileType * inoremap <buffer> [ []<left>
+autocmd FileType * inoremap <buffer> ( ()<left>
+autocmd FileType * inoremap <buffer> < <><left>
+autocmd FileType * inoremap <buffer> " ""<left>
+autocmd FileType * inoremap <buffer> ' ''<left>
+autocmd FileType * inoremap <buffer> ` ``<left>
