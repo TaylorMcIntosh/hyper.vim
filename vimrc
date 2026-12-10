@@ -95,6 +95,7 @@ let g:netrw_list_hide = '\(^\|\s\s\)\zs\.\S\+,\.swp$,\.swo$'
 let g:netrw_hide = 1
 
 
+
 " REMAPS "
 
 let mapleader=' '

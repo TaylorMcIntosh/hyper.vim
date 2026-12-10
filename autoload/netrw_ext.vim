@@ -18,7 +18,7 @@ function! netrw_ext#CreateFileInMain() abort
         call netrw#LocalBrowseCheck(l:dir)
     endif
 
-    let l:main_win = 0
+    let l:main_win = 0          " Finds The 'Main' Window
     for l:w in range(1, winnr('$'))
         let l:b = winbufnr(l:w)
         if getbufvar(l:b, '&buftype') ==# '' && getbufvar(l:b, '&filetype') !=# 'netrw'
@@ -26,12 +26,10 @@ function! netrw_ext#CreateFileInMain() abort
             break
         endif
     endfor
-
-    if l:main_win > 0
-        execute l:main_win . 'wincmd w'
-    else
-        rightbelow vnew
-    endif
+    
+    " Had an If / Else Before, To check if netrw was last window open
+    " Though Other Functionality would close it regardless
+    execute l:main_win . 'wincmd w'
 
     execute 'edit ' . fnameescape(l:dir . '/' . l:fname)
 endfunction
