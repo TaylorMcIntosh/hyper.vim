@@ -1,4 +1,4 @@
-function! NetrwCreateInMain()
+function! netrw_ext#CreateFileInMain()
     let l:dir = exists('b:netrw_curdir') ? b:netrw_curdir : getcwd()
     let l:fname = input('New file in ' . fnamemodify(l:dir, ':t') . '/: ')
     if empty(l:fname)

@@ -108,7 +108,7 @@ autocmd WinEnter * if winnr('$') == 1 && getbufvar(winbufnr(winnr()), "&filetype
 autocmd InsertCharPre * call autoplete#AutoTabComplete()    
  
 " New File -> Opens New File In Main Window
-autocmd FileType netrw nnoremap <buffer> % :call NetrwCreateInMain()<CR>
+autocmd FileType netrw nnoremap <buffer> % :call netrw_ext#CreateFileInMain()<CR>
 
 " Auto Close Brackets
 autocmd FileType * inoremap <buffer> { {}<left>
