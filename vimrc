@@ -8,7 +8,6 @@ syntax on
 " Misc
 set nocompatible        " Disables Backwards Compatibility With Vi
 set magic               " Allow Regex [ REQUIRED ]
-set showcmd             " Display Incomplete Commands, Counts, & V mode selection sizes
 set lazyredraw          " Prevent Redraw While Executing Macros
 set ttimeoutlen=10      " Wait Time For Key Sequences [ Milliseconds ]
 set history=100         " Command History
@@ -21,6 +20,12 @@ set cursorline          " Highlight Selected Line
 set culopt=number       " How Selected Line is Highlighted [ number, line, screenline, both ]
 set nowrap              " Prevent Text From Wrapping to New Line
 set termguicolors       " Set Termgui Colors
+
+" Hidden
+set noshowcmd           " Hide Incomplete Commands, Counts, & V mode selection sizes
+set noruler             " Hide Row / Column
+set laststatus=0        " Hide The Status Bar
+"set noshowmode          " Hide Default Mode Indicators [ -- INSERT -- ]
 
 " Syntax Highlighting, Spelling
 set hlsearch            " Highlight Last Search Pattern
@@ -81,38 +86,35 @@ for n in range(1, 9)
 endfor
 nnoremap <silent> <leader>0 :tablast<CR>
 
-" Open & Close Pages
-nnoremap <C-p> :tabnew<CR>
-inoremap <C-p> <ESC>:tabnew<CR>
-vnoremap <C-p> <ESC>:tabnew<CR>
-nnoremap <C-c> :tabc<CR>
-inoremap <C-c> <ESC>:tabc<CR>
-vnoremap <C-c> <ESC>:tabc<CR>
+" Close Pages [ Ctrl + c ]
+nnoremap <silent> <C-c> :tabc<CR>
+inoremap <silent> <C-c> <ESC>:tabc<CR>
+vnoremap <silent> <C-c> <ESC>:tabc<CR>
 
 " Move Lines Up or Down [ Ctrl + Alt + ArrowKey ]
-nnoremap <A-C-Down> :m .+1<CR>==
-inoremap <A-C-Down> <esc>:m .+1<CR>==gi
-vnoremap <A-C-Down> :m '>+1<CR>gv=gv
-nnoremap <A-C-Up>   :m .-2<CR>==
-inoremap <A-C-Up>   <esc>:m .-2<CR>==gi
-vnoremap <A-C-Up>   :m '<-2<CR>gv=gv
+nnoremap <silent> <A-C-Down> :m .+1<CR>==
+inoremap <silent> <A-C-Down> <esc>:m .+1<CR>==gi
+vnoremap <silent> <A-C-Down> :m '>+1<CR>gv=gv
+nnoremap <silent> <A-C-Up>   :m .-2<CR>==
+inoremap <silent> <A-C-Up>   <esc>:m .-2<CR>==gi
+vnoremap <silent> <A-C-Up>   :m '<-2<CR>gv=gv
 
 " Save [ Ctrl + s ]
-nnoremap <C-s> :w<CR>
-inoremap <C-s> <esc>:w<CR>i
-vnoremap <C-s> <esc>:w<CR>v
+nnoremap <silent> <C-s> :w<CR>
+inoremap <silent> <C-s> <esc>:w<CR>i
+vnoremap <silent> <C-s> <esc>:w<CR>v
 
 " Toggle Terminal [ Ctrl + t ]
-nnoremap <C-t> :below term ++rows=10<CR>
-tnoremap <C-t> exit<CR>
+nnoremap <silent> <C-t> :below term ++rows=10<CR>
+tnoremap <silent> <C-t> exit<CR>
 
 " Toggle Explore Menu [ Ctrl + a ]
-nnoremap <C-a> :Lexplore<CR>
-inoremap <C-a> :Lexplore<CR>
-vnoremap <C-a> :Lexplore<CR>
+nnoremap <silent> <C-a> :Lexplore<CR>
+inoremap <silent> <C-a> :Lexplore<CR>
+vnoremap <silent> <C-a> :Lexplore<CR>
 
 " Tab Completion
-inoremap <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1 ? "\<C-n>" : "\<C-y>") : "\<Tab>"
+inoremap <silent> <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1 ? "\<C-n>" : "\<C-y>") : "\<Tab>"
 
 
 
