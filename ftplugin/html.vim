@@ -14,4 +14,3 @@ function! AutoTagCompletion()
 		return ">"
 	endif
 endfunction
-

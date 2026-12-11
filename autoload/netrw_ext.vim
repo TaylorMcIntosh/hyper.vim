@@ -34,6 +34,22 @@ function! netrw_ext#CreateFileInMain() abort
     execute 'edit ' . fnameescape(l:dir . '/' . l:fname)
 endfunction
 
+" Open Split Window From netrw
+function! netrw_ext#OpenSplitWindow()
+    let l:dir = get(b:, 'netrw_curdir', getcwd())
+    let l:filename = netrw#Call('NetrwGetWord')
+    let l:main_win = 0          " Finds The 'Main' Window
+    for l:w in range(1, winnr('$'))
+        let l:b = winbufnr(l:w)
+        if getbufvar(l:b, '&buftype') ==# '' && getbufvar(l:b, '&filetype') !=# 'netrw'
+            let l:main_win = l:w
+            break
+        endif
+    endfor
+    execute l:main_win . 'wincmd w'
+    execute 'vsp ' . fnameescape(l:dir) . '/' . fnameescape(l:filename)
+endfunction
+
 " Safely Close Explore Window On Quit 
 function! netrw_ext#CloseNetrw() abort
     if winnr('$') == 1 && &filetype ==# 'netrw'

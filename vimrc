@@ -15,7 +15,7 @@ set numberwidth=3       " Line Number Column Width
 set nowrap              " Prevent Text From Wrapping to New Line
 set termguicolors       " Set Termgui Colors
 set cursorline          " Cursor Line Highlighting
-set cursorlineopt=number" Cursor Line Options
+set cursorlineopt=number " Cursor Line Options
 set scrolloff=8         " # Of Lines Between Cursor And Edge While Scrolling
 set sidescrolloff=8     " Same As Above Though Horizontal
 
