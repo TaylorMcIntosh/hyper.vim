@@ -96,7 +96,7 @@ function! netrw_ext#ToggleDotfiles() abort
     noautocmd call win_gotoid(l:cur_win)
 endfunction
 
-function! HighlightModifiedInNetrw() abort
+function! netrw_ext#HighlightModifiedInNetrw() abort
   " Only run if a netrw window is actually visible on screen
   for l:winnr in range(1, winnr('$'))
     if getwinvar(l:winnr, '&filetype') ==# 'netrw'

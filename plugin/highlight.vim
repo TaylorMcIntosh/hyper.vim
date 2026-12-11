@@ -1,13 +1,14 @@
 let g:error = 'Removed'
 let g:normal = 'Normal'
-let g:select = 'BoldItalic'
+let g:special = 'Normal'
+let g:select = 'SpecialKey'
 let g:warning = 'Statement'
 
 " Netrw
-autocmd VimEnter,ColorScheme * execute 'highlight! link netrwDir ' . g:select
-autocmd VimEnter,ColorScheme * execute 'highlight! link netrwTreeBar ' . g:normal
-autocmd VimEnter,ColorScheme * execute 'highlight! link netrwClassify ' . g:normal
-autocmd VimEnter,ColorScheme * execute 'highlight! link Conceal ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link Conceal ' . g:special
+autocmd VimEnter,ColorScheme * execute 'highlight! link netrwDir ' . g:special
+autocmd VimEnter,ColorScheme * execute 'highlight! link netrwTreeBar ' . g:special
+autocmd VimEnter,ColorScheme * execute 'highlight! link netrwClassify ' . g:special
 autocmd VimEnter,ColorScheme * execute 'highlight! link NetrwModified ' . g:warning
 
 " Vertical Split
@@ -15,9 +16,9 @@ autocmd VimEnter,ColorScheme * execute 'highlight! link VertSplit ' . g:normal
 autocmd VimEnter,ColorScheme * execute 'highlight! link EndOfBuffer ' . g:normal
 
 " Status Line
-autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLine ' . g:select
+autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLine ' . g:special
 autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineNC ' . g:normal
-autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTerm ' . g:select
+autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTerm ' . g:special
 autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTermNC ' . g:normal
 
 " Cursor Line
