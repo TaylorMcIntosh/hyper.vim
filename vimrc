@@ -73,22 +73,4 @@ let g:netrw_banner = 0          " Remove top banner in explore
 let g:netrw_winsize = -18       " Explore Menu Width
 let g:netrw_liststyle = 3       " Use clean tree style
 let g:netrw_list_hide = '^\.\.\=/\=$,^\.[^.]'
-let g:netrw_hide = 1
-
-" Status Line
-autocmd TerminalOpen * setlocal statusline=\ TERMINAL\ 
-autocmd FileType netrw setlocal statusline=\ 
-autocmd BufWritePost * redraw | echo "Saved: " . expand('%:t')
-
-" Tree -> Open Left Pane On Enter & New Tab
-autocmd VimEnter,TabNew * Lexplore | wincmd p
-autocmd WinEnter * call timer_start(0, {-> netrw_ext#CloseNetrw()})
-autocmd FileType netrw setlocal conceallevel=2 concealcursor=nvic
-autocmd FileType netrw syntax match NetrwCustomBar /|/ containedin=netrwTreeBar conceal cchar=│
-
-" New File -> Opens New File In Main Window
-autocmd FileType netrw nnoremap <buffer> % :call netrw_ext#CreateFileInMain()<CR>
-" TODO Add Function Where if in netrw, and on a file, hit s and it opens in a split from the main file TODO
-autocmd FileType netrw nnoremap <buffer> <C-d> :call netrw_ext#ToggleDotfiles()<CR>
-autocmd FileType netrw let g:netrw_chgwin = 2
-autocmd BufLeave * if &filetype ==# 'netrw' | let g:netrw_chgwin = 2 | endif
+let g:netrw_hide = 1            " Hide Dot Files

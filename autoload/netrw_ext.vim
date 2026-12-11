@@ -26,11 +26,8 @@ function! netrw_ext#CreateFileInMain() abort
             break
         endif
     endfor
-    
-    " Had an If / Else Before, To check if netrw was last window open
-    " Though Other Functionality would close it regardless
+   
     execute l:main_win . 'wincmd w'
-
     execute 'edit ' . fnameescape(l:dir . '/' . l:fname)
 endfunction
 
@@ -47,6 +44,7 @@ function! netrw_ext#OpenSplitWindow(direction)
         endif
     endfor
     execute l:main_win . 'wincmd w'
+    
     if a:direction ==# "v"
         execute 'vsp ' . fnameescape(l:dir) . '/' . fnameescape(l:filename)
     elseif a:direction ==# "s"
@@ -67,35 +65,49 @@ endfunction
 
 " Toggle Dot Files
 function! netrw_ext#ToggleDotfiles() abort
-  let l:hide_dots = '^\.\.\=/\=$,^\.[^.]'
-  let l:only_dots = '^\.\.\=/\=$'
+    let l:hide_dots = '^\.\.\=/\=$,^\.[^.]'
+    let l:only_dots = '^\.\.\=/\=$'
 
-  if get(g:, 'netrw_list_hide', '') ==# l:hide_dots
-    let g:netrw_list_hide = l:only_dots
-  else
-    let g:netrw_list_hide = l:hide_dots
-  endif
-  let g:netrw_hide = 1
+    if get(g:, 'netrw_list_hide', '') ==# l:hide_dots
+        let g:netrw_list_hide = l:only_dots
+    else
+        let g:netrw_list_hide = l:hide_dots
+    endif
+    let g:netrw_hide = 1
 
-  let l:cur_win = win_getid()
-  let l:saved_g_chgwin = get(g:, 'netrw_chgwin', -1)
+    let l:cur_win = win_getid()
+    let l:saved_g_chgwin = get(g:, 'netrw_chgwin', -1)
 
+    for l:winnr in range(1, winnr('$'))
+        if getwinvar(l:winnr, '&filetype') ==# 'netrw'
+            " Use noautocmd so WinEnter doesn't re-set g:netrw_chgwin
+            execute 'noautocmd ' . l:winnr . 'wincmd w'
+
+            let l:saved_b_chgwin = get(b:, 'netrw_chgwin', -1)
+            let g:netrw_chgwin = -1
+            let b:netrw_chgwin = -1
+
+            " Reload the netrw directory directly in this window
+            call netrw#LocalBrowseCheck(b:netrw_curdir)
+            let b:netrw_chgwin = l:saved_b_chgwin
+        endif
+    endfor
+    let g:netrw_chgwin = l:saved_g_chgwin
+    noautocmd call win_gotoid(l:cur_win)
+endfunction
+
+function! HighlightModifiedInNetrw() abort
+  " Only run if a netrw window is actually visible on screen
   for l:winnr in range(1, winnr('$'))
     if getwinvar(l:winnr, '&filetype') ==# 'netrw'
-      " Use noautocmd so WinEnter doesn't re-set g:netrw_chgwin
-      execute 'noautocmd ' . l:winnr . 'wincmd w'
-
-      let l:saved_b_chgwin = get(b:, 'netrw_chgwin', -1)
-      let g:netrw_chgwin = -1
-      let b:netrw_chgwin = -1
-
-      " Reload the netrw directory directly in this window
-      call netrw#LocalBrowseCheck(b:netrw_curdir)
-
-      let b:netrw_chgwin = l:saved_b_chgwin
+      call clearmatches(l:winnr)
+      for l:buf in getbufinfo({'bufmodified': 1})
+        if empty(l:buf.name) || getbufvar(l:buf.bufnr, '&filetype') ==# 'netrw'
+          continue
+        endif
+        let l:fname = fnamemodify(l:buf.name, ':t')
+        call matchadd('NetrwModified', '\V\<' . escape(l:fname, '\') . '\>', 10, -1, {'window': l:winnr})
+      endfor
     endif
   endfor
-
-  let g:netrw_chgwin = l:saved_g_chgwin
-  noautocmd call win_gotoid(l:cur_win)
 endfunction

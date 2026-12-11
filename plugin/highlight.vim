@@ -8,6 +8,7 @@ autocmd VimEnter,ColorScheme * execute 'highlight! link netrwDir ' . g:select
 autocmd VimEnter,ColorScheme * execute 'highlight! link netrwTreeBar ' . g:normal
 autocmd VimEnter,ColorScheme * execute 'highlight! link netrwClassify ' . g:normal
 autocmd VimEnter,ColorScheme * execute 'highlight! link Conceal ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link NetrwModified ' . g:warning
 
 " Vertical Split
 autocmd VimEnter,ColorScheme * execute 'highlight! link VertSplit ' . g:normal

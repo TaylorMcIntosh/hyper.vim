@@ -1,9 +1,24 @@
 " Auto Tab Completion
 autocmd InsertCharPre * call autoplete#AutoTabComplete()    
 
-" netrw "
+" misc "
+autocmd TerminalOpen * setlocal statusline=\ TERMINAL\ 
+autocmd BufWritePost * redraw | echo "Saved: " . expand('%:t')
+
+" netrw TREE "
 autocmd FileType netrw nnoremap <buffer> s <CMD>call netrw_ext#OpenSplitWindow("s")<CR>
 autocmd FileType netrw nnoremap <buffer> v <CMD>call netrw_ext#OpenSplitWindow("v")<CR>
+autocmd FileType netrw nnoremap <buffer> % :call netrw_ext#CreateFileInMain()<CR>
+autocmd FileType netrw nnoremap <silent><buffer> a :call netrw_ext#ToggleDotfiles()<CR>
+
+autocmd FileType netrw let g:netrw_chgwin = 2
+autocmd FileType netrw setlocal statusline=\ 
+autocmd FileType netrw setlocal conceallevel=2 concealcursor=nvic
+autocmd FileType netrw syntax match NetrwCustomBar /|/ containedin=netrwTreeBar conceal cchar=│
+
+autocmd VimEnter,TabNew * Lexplore | wincmd p
+autocmd BufLeave * if &filetype ==# 'netrw' | let g:netrw_chgwin = 2 | endif
+autocmd WinEnter * call timer_start(0, {-> netrw_ext#CloseNetrw()})
 
 " HTML & PHP "
 autocmd FileType html,php inoremap <expr><buffer> > AutoTagCompletion()
