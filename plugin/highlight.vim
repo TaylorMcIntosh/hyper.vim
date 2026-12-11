@@ -3,6 +3,9 @@ let g:normal = 'Normal'
 let g:select = 'BoldItalic'
 let g:warning = 'Statement'
 
+
+autocmd VimEnter,ColorScheme * execute 'highlight! link NormalNC ' . g:error
+
 " Netrw
 autocmd VimEnter,ColorScheme * execute 'highlight! link netrwDir ' . g:select
 autocmd VimEnter,ColorScheme * execute 'highlight! link netrwTreeBar ' . g:normal
@@ -13,9 +16,9 @@ autocmd VimEnter,ColorScheme * execute 'highlight! link Conceal ' . g:normal
 autocmd VimEnter,ColorScheme * execute 'highlight! link VertSplit ' . g:normal
 
 " Status Line
-autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLine ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLine ' . g:select
 autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineNC ' . g:normal
-autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTerm ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTerm ' . g:select
 autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTermNC ' . g:normal
 
 " Cursor Line

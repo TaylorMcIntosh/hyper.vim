@@ -83,7 +83,7 @@ set omnifunc=syntaxcomplete#Complete
 let g:netrw_banner = 0          " Remove top banner in explore
 let g:netrw_winsize = -18       " Explore Menu Width
 let g:netrw_liststyle = 3       " Use clean tree style
-let g:netrw_list_hide = '\(^\|\s\s\)\zs\.\S\+,\.swp$,\.swo$'
+let g:netrw_list_hide = '^\.\.\=/\=$,^\.[^.]'
 let g:netrw_hide = 1
 
 
@@ -145,6 +145,7 @@ autocmd InsertCharPre * call autoplete#AutoTabComplete()
  
 " New File -> Opens New File In Main Window
 autocmd FileType netrw nnoremap <buffer> % :call netrw_ext#CreateFileInMain()<CR>
+autocmd FileType netrw nnoremap <buffer> <C-d> :call netrw_ext#ToggleDotfiles()<CR>
 autocmd FileType netrw let g:netrw_chgwin = 2
 autocmd BufLeave * if &filetype ==# 'netrw' | let g:netrw_chgwin = 2 | endif
 
