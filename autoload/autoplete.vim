@@ -1,3 +1,4 @@
+
 function! autoplete#AutoTabComplete()
     if mode() !=# 'i' || pumvisible()
         return

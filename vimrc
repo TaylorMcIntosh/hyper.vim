@@ -1,8 +1,6 @@
 filetype plugin indent on
 syntax on
 
-" SETTINGS "
-
 " Misc
 set nocompatible        " Disables Backwards Compatibility With Vi
 set magic               " Allow Regex [ REQUIRED ]
@@ -70,64 +68,12 @@ set completeopt-=preview
 set pumheight=10
 set omnifunc=syntaxcomplete#Complete
 
-" TODO : Implement Folding
-
-"set foldmethod=expr
-
-
-
-
-" CONFIGURATION "
-
 " Netrw Config
 let g:netrw_banner = 0          " Remove top banner in explore
 let g:netrw_winsize = -18       " Explore Menu Width
 let g:netrw_liststyle = 3       " Use clean tree style
 let g:netrw_list_hide = '^\.\.\=/\=$,^\.[^.]'
 let g:netrw_hide = 1
-
-
-
-" REMAPS "
-
-let mapleader=' '
-
-" Cicle Through Pages [ <Leader> 1 - 9 ]
-for n in range(1, 9)
-    execute 'nnoremap <silent> <leader>' . n . ' ' . n . 'gt'
-endfor
-nnoremap <silent> <leader>0 :tablast<CR>
-
-" Close Pages [ Ctrl + c ]
-nnoremap <silent> <C-c> :tabc<CR>
-inoremap <silent> <C-c> <ESC>:tabc<CR>
-vnoremap <silent> <C-c> <ESC>:tabc<CR>
-
-" Move Lines Up or Down [ Ctrl + Alt + ArrowKey ]
-nnoremap <silent> <A-C-Down> :m .+1<CR>==
-inoremap <silent> <A-C-Down> <esc>:m .+1<CR>==gi
-vnoremap <silent> <A-C-Down> :m '>+1<CR>gv=gv
-nnoremap <silent> <A-C-Up>   :m .-2<CR>==
-inoremap <silent> <A-C-Up>   <esc>:m .-2<CR>==gi
-vnoremap <silent> <A-C-Up>   :m '<-2<CR>gv=gv
-
-" Save [ Ctrl + s ]
-nnoremap <silent> <C-s> :w<CR>
-inoremap <silent> <C-s> <esc>:w<CR>i
-vnoremap <silent> <C-s> <esc>:w<CR>v
-
-" Toggle Terminal [ Ctrl + t ]
-nnoremap <silent> <C-t> :below term ++rows=10<CR>
-tnoremap <silent> <C-t> exit<CR>
-
-" Toggle Explore Menu [ Ctrl + a ]
-nnoremap <silent> <C-a> :Lexplore<CR>
-inoremap <silent> <C-a> :Lexplore<CR>
-vnoremap <silent> <C-a> :Lexplore<CR>
-
-" Tab Completion
-inoremap <silent> <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1 ? "\<C-n>" : "\<C-y>") : "\<Tab>"
-
 
 " Status Line
 autocmd TerminalOpen * setlocal statusline=\ TERMINAL\ 
@@ -140,20 +86,8 @@ autocmd WinEnter * call timer_start(0, {-> netrw_ext#CloseNetrw()})
 autocmd FileType netrw setlocal conceallevel=2 concealcursor=nvic
 autocmd FileType netrw syntax match NetrwCustomBar /|/ containedin=netrwTreeBar conceal cchar=│
 
-" Auto Tab Completion
-autocmd InsertCharPre * call autoplete#AutoTabComplete()    
- 
 " New File -> Opens New File In Main Window
 autocmd FileType netrw nnoremap <buffer> % :call netrw_ext#CreateFileInMain()<CR>
 autocmd FileType netrw nnoremap <buffer> <C-d> :call netrw_ext#ToggleDotfiles()<CR>
 autocmd FileType netrw let g:netrw_chgwin = 2
 autocmd BufLeave * if &filetype ==# 'netrw' | let g:netrw_chgwin = 2 | endif
-
-" Auto Close Brackets
-autocmd FileType * inoremap <buffer> { {}<left>
-autocmd FileType * inoremap <buffer> [ []<left>
-autocmd FileType * inoremap <buffer> ( ()<left>
-autocmd FileType * inoremap <buffer> < <><left>
-autocmd FileType * inoremap <buffer> " ""<left>
-autocmd FileType * inoremap <buffer> ' ''<left>
-autocmd FileType * inoremap <buffer> ` ``<left>
