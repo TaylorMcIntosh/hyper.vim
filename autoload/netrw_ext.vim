@@ -35,7 +35,7 @@ function! netrw_ext#CreateFileInMain() abort
 endfunction
 
 " Open Split Window From netrw
-function! netrw_ext#OpenSplitWindow()
+function! netrw_ext#OpenSplitWindow(direction)
     let l:dir = get(b:, 'netrw_curdir', getcwd())
     let l:filename = netrw#Call('NetrwGetWord')
     let l:main_win = 0          " Finds The 'Main' Window
@@ -47,7 +47,11 @@ function! netrw_ext#OpenSplitWindow()
         endif
     endfor
     execute l:main_win . 'wincmd w'
-    execute 'vsp ' . fnameescape(l:dir) . '/' . fnameescape(l:filename)
+    if a:direction ==# "v"
+        execute 'vsp ' . fnameescape(l:dir) . '/' . fnameescape(l:filename)
+    elseif a:direction ==# "s"
+        execute 'sp ' . fnameescape(l:dir) . '/' . fnameescape(l:filename)
+    endif
 endfunction
 
 " Safely Close Explore Window On Quit 

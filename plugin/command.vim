@@ -2,7 +2,8 @@
 autocmd InsertCharPre * call autoplete#AutoTabComplete()    
 
 " netrw "
-autocmd FileType netrw nnoremap <buffer> s <CMD>call netrw_ext#OpenSplitWindow()<CR>
+autocmd FileType netrw nnoremap <buffer> s <CMD>call netrw_ext#OpenSplitWindow("s")<CR>
+autocmd FileType netrw nnoremap <buffer> v <CMD>call netrw_ext#OpenSplitWindow("v")<CR>
 
 " HTML & PHP "
 autocmd FileType html,php inoremap <expr><buffer> > AutoTagCompletion()
