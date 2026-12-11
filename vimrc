@@ -88,6 +88,7 @@ autocmd FileType netrw syntax match NetrwCustomBar /|/ containedin=netrwTreeBar 
 
 " New File -> Opens New File In Main Window
 autocmd FileType netrw nnoremap <buffer> % :call netrw_ext#CreateFileInMain()<CR>
+" TODO Add Function Where if in netrw, and on a file, hit s and it opens in a split from the main file TODO
 autocmd FileType netrw nnoremap <buffer> <C-d> :call netrw_ext#ToggleDotfiles()<CR>
 autocmd FileType netrw let g:netrw_chgwin = 2
 autocmd BufLeave * if &filetype ==# 'netrw' | let g:netrw_chgwin = 2 | endif
