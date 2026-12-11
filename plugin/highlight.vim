@@ -1,0 +1,41 @@
+let g:error = 'Removed'
+let g:normal = 'Normal'
+let g:select = 'BoldItalic'
+let g:warning = 'Statement'
+
+" Netrw
+autocmd VimEnter,ColorScheme * execute 'highlight! link netrwDir ' . g:select
+autocmd VimEnter,ColorScheme * execute 'highlight! link netrwTreeBar ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link netrwClassify ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link Conceal ' . g:normal
+
+" Vertical Split
+autocmd VimEnter,ColorScheme * execute 'highlight! link VertSplit ' . g:normal
+
+" Status Line
+autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLine ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineNC ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTerm ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTermNC ' . g:normal
+
+" Cursor Line
+autocmd VimEnter,ColorScheme * execute 'highlight! link LineNr ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link CursorLineNr ' . g:select
+
+" Tab Line
+autocmd VimEnter,ColorScheme * execute 'highlight! link TabLineSel ' . g:select
+autocmd VimEnter,ColorScheme * execute 'highlight! link TabLineFill ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link TabLine ' . g:normal
+
+" Pmenu
+autocmd VimEnter,ColorScheme * execute 'highlight! link Pmenu ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link PmenuSbar ' g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link PmenuThumb ' g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link PmenuSel ' g:select
+
+" Messages
+autocmd VimEnter,ColorScheme * execute 'highlight! link WarningMsg ' g:warning
+autocmd VimEnter,ColorScheme * execute 'highlight! link ErrorMsg ' g:error
+autocmd VimEnter,ColorScheme * execute 'highlight! link Question ' g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link MoreMsg ' g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link ModeMsg ' g:normal

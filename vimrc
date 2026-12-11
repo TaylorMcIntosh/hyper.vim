@@ -1,8 +1,6 @@
 filetype plugin indent on
 syntax on
 
-
-
 " SETTINGS "
 
 " Misc
@@ -78,12 +76,6 @@ set omnifunc=syntaxcomplete#Complete
 
 
 
-" HIGHLIGHTING
-highlight VertSplit cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
-highlight StatusLine cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
-highlight StatusLineNC cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
-highlight StatusLineTerm cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
-highlight StatusLineTermNC cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
 
 " CONFIGURATION "
 
@@ -137,24 +129,6 @@ vnoremap <silent> <C-a> :Lexplore<CR>
 inoremap <silent> <expr> <tab> pumvisible() ? (complete_info()['selected'] == -1 ? "\<C-n>" : "\<C-y>") : "\<Tab>"
 
 
-
-" AUTO COMMANDS "
-
-" Change Line Numbers To Be Quieter
-autocmd VimEnter * highlight! link LineNr Normal
-autocmd VimEnter * highlight! link CursorLineNr BoldItalic
-
-" Change Pmenu To Be Quieter
-autocmd VimEnter,ColorScheme * highlight! link Pmenu IncSearch
-autocmd VimEnter,ColorScheme * highlight! link PmenuSel MatchParen
-autocmd VimEnter,ColorScheme * highlight! link PmenuSbar IncSearch
-autocmd VimEnter,ColorScheme * highlight! link PmenuThumb IncSearch
-
-" Change Tabs To Be Quieter
-autocmd VimEnter,ColorScheme * highlight TabLineSel  cterm=bold gui=bold ctermfg=255 ctermbg=NONE guifg=#ffffff guibg=NONE
-autocmd VimEnter,ColorScheme * highlight TabLine     cterm=NONE gui=NONE ctermfg=242 ctermbg=NONE guifg=#666666 guibg=NONE
-autocmd VimEnter,ColorScheme * highlight TabLineFill cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
-
 " Status Line
 autocmd TerminalOpen * setlocal statusline=\ TERMINAL\ 
 autocmd FileType netrw setlocal statusline=\ 
@@ -163,6 +137,8 @@ autocmd BufWritePost * redraw | echo "Saved: " . expand('%:t')
 " Tree -> Open Left Pane On Enter & New Tab
 autocmd VimEnter,TabNew * Lexplore | wincmd p
 autocmd WinEnter * call timer_start(0, {-> netrw_ext#CloseNetrw()})
+autocmd FileType netrw setlocal conceallevel=2 concealcursor=nvic
+autocmd FileType netrw syntax match NetrwCustomBar /|/ containedin=netrwTreeBar conceal cchar=│
 
 " Auto Tab Completion
 autocmd InsertCharPre * call autoplete#AutoTabComplete()    
