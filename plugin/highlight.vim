@@ -1,6 +1,6 @@
 let g:error = 'Removed'
 let g:normal = 'Normal'
-let g:special = 'Normal'
+let g:special = 'BoldItalic'
 let g:select = 'SpecialKey'
 let g:warning = 'Statement'
 
@@ -10,6 +10,9 @@ autocmd VimEnter,ColorScheme * execute 'highlight! link netrwDir ' . g:special
 autocmd VimEnter,ColorScheme * execute 'highlight! link netrwTreeBar ' . g:special
 autocmd VimEnter,ColorScheme * execute 'highlight! link netrwClassify ' . g:special
 autocmd VimEnter,ColorScheme * execute 'highlight! link NetrwModified ' . g:warning
+
+autocmd BufEnter,WinEnter * if &filetype ==# 'netrw' | execute 'highlight! link CursorLine ' . g:select | endif
+autocmd BufLeave,WinLeave * if &filetype ==# 'netrw' | execute 'highlight! link CursorLine ' . g:normal | endif
 
 " Vertical Split
 autocmd VimEnter,ColorScheme * execute 'highlight! link VertSplit ' . g:normal
@@ -23,6 +26,7 @@ autocmd VimEnter,ColorScheme * execute 'highlight! link StatusLineTermNC ' . g:n
 
 " Cursor Line
 autocmd VimEnter,ColorScheme * execute 'highlight! link LineNr ' . g:normal
+autocmd VimEnter,ColorScheme * execute 'highlight! link CursorLine ' . g:normal
 autocmd VimEnter,ColorScheme * execute 'highlight! link CursorLineNr ' . g:select
 
 " Tab Line

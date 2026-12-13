@@ -1,3 +1,5 @@
+let s:saved_t_ve = &t_ve
+
 " Auto Tab Completion
 autocmd InsertCharPre * call autoplete#AutoTabComplete()    
 
@@ -15,6 +17,9 @@ autocmd FileType netrw let g:netrw_chgwin = 2
 autocmd FileType netrw setlocal statusline=\ 
 autocmd FileType netrw setlocal conceallevel=2 concealcursor=nvic
 autocmd FileType netrw syntax match NetrwCustomBar /|/ containedin=netrwTreeBar conceal cchar=│
+
+autocmd BufEnter * if &filetype ==# 'netrw' | let &t_ve = '' | endif
+autocmd BufLeave,VimLeave * let &t_ve = s:saved_t_ve
 
 autocmd VimEnter,TabNew * Lexplore | wincmd p
 autocmd BufLeave * if &filetype ==# 'netrw' | let g:netrw_chgwin = 2 | endif

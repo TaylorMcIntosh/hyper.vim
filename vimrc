@@ -74,3 +74,4 @@ let g:netrw_winsize = -18       " Explore Menu Width
 let g:netrw_liststyle = 3       " Use clean tree style
 let g:netrw_list_hide = '^\.\.\=/\=$,^\.[^.]'
 let g:netrw_hide = 1            " Hide Dot Files
+let g:netrw_cursorline = 1
