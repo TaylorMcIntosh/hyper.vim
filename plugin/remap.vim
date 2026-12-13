@@ -36,9 +36,9 @@ nnoremap <silent> <C-t> :below term ++rows=10<CR>
 tnoremap <silent> <C-t> exit<CR>
 
 " Toggle Explore Menu [ Ctrl + a ]
-nnoremap <silent> <C-a> :Lexplore<CR> :wincmd p<CR>
-inoremap <silent> <C-a> :Lexplore<CR> :wincmd p<CR>
-vnoremap <silent> <C-a> :Lexplore<CR> :wincmd p<CR>
+nnoremap <silent> <C-a> :Lexplore \| :wincmd p \| :wincmd p<CR>
+inoremap <silent> <C-a> :Lexplore \| :wincmd p \| :wincmd p<CR>
+vnoremap <silent> <C-a> :Lexplore \| :wincmd p \| :wincmd p<CR>
 
 " Cicle Through Pages [ <Leader> 1 - 9 ]
 for n in range(1, 9)
