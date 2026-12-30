@@ -72,9 +72,7 @@ Save File ->
       Insert / Visual / Normal modes.
 
 Toggle Terminal Window ->
-<C-t> will open a terminal at the bottom of the focused window.
-      If pressed while the focused window is a termianl, that
-      terminal will close instead.
+<C-t> will toggle a terminal window underneath the main window.
 
 Close Tab ->
 <C-c> will close the current tab.

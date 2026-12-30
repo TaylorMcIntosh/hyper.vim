@@ -49,6 +49,15 @@ function! netrw_ext#OpenTerm()
     return l:term_buf
 endfunction
 
+function! netrw_ext#ToggleTerm()
+    let l:term_buf = get(term_list(), 0, -1)
+    if l:term_buf == -1
+        let l:term_buf = netrw_ext#OpenTerm()
+    else
+        call term_sendkeys(l:term_buf, "exit\<CR>")
+    endif
+endfunction!
+
 " Execute file in netrw
 function! netrw_ext#ExecFileInNetrw()
     let l:file = netrw#Call('NetrwGetWord')
