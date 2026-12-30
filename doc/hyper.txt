@@ -55,6 +55,9 @@ Toggle Tree Window ->
 <C-a> will toggle the left netrw tree window open / closed.
       This works in Insert / Visual / Normal modes.
 
+<C-e> will execute highlighted file, as of now it is just static
+      html files.
+
 --------------------------------------------------------------
 Section 2.2: Misc                                    *HyperMisc*
 

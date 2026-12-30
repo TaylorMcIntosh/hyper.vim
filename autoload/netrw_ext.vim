@@ -31,6 +31,33 @@ function! netrw_ext#CreateFileInMain() abort
     execute 'edit ' . fnameescape(l:dir . '/' . l:fname)
 endfunction
 
+" Open Terminal
+function! netrw_ext#OpenTerm()
+    let l:term_buf = get(term_list(), 0, -1)
+    if l:term_buf == -1
+        execute 'wincmd w'
+        execute 'below term ++rows=10'
+        let l:term_buf = get(term_list(), 0, -1)
+    endif
+    return l:term_buf
+endfunction
+
+" Execute file in netrw
+function! netrw_ext#ExecFileInNetrw()
+    let l:filename = netrw#Call('NetrwGetWord')
+    let l:dir = get(b:, 'netrw_curdir', getcwd())
+    let l:fullpath = fnamemodify(l:dir . '/' . l:filename, ':p')
+    let l:filetype = fnamemodify(l:filename, ':e')
+
+    if l:filetype ==? 'html'
+        let l:winpath = trim(system('wslpath -w ' . shellescape(l:fullpath)))
+        let l:winpath = tr(l:winpath, '\', '/')
+        let l:cmd = 'explorer.exe file:///' . l:winpath
+        let l:term_buf = netrw_ext#OpenTerm()
+        call term_sendkeys(l:term_buf, l:cmd . "\<CR>")
+    endif
+endfunction
+
 " Open Split Window From netrw
 function! netrw_ext#OpenSplitWindow(direction)
     let l:dir = get(b:, 'netrw_curdir', getcwd())
