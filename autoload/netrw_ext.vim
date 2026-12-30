@@ -1,3 +1,16 @@
+" Finds The Main Window
+function! netrw_ext#FindMainWindow() 
+    let l:main_win = 0
+    for l:w in range(1, winnr('$'))
+        let l:b = winbufnr(l:w)
+        if getbufvar(l:b, '&buftype') ==# '' && getbufvar(l:b, '&filetype') !=# 'netrw'
+            let l:main_win = l:w
+            break
+        endif
+    endfor
+    return l:main_win
+endfunction
+
 " When a new file is created, create it in the main window
 function! netrw_ext#CreateFileInMain() abort
     let l:dir = get(b:, 'netrw_curdir', getcwd())
@@ -18,15 +31,8 @@ function! netrw_ext#CreateFileInMain() abort
         call netrw#LocalBrowseCheck(l:dir)
     endif
 
-    let l:main_win = 0          " Finds The 'Main' Window
-    for l:w in range(1, winnr('$'))
-        let l:b = winbufnr(l:w)
-        if getbufvar(l:b, '&buftype') ==# '' && getbufvar(l:b, '&filetype') !=# 'netrw'
-            let l:main_win = l:w
-            break
-        endif
-    endfor
-   
+    let l:main_win = netrw_ext#FindMainWindow()
+
     execute l:main_win . 'wincmd w'
     execute 'edit ' . fnameescape(l:dir . '/' . l:fname)
 endfunction
@@ -35,16 +41,8 @@ endfunction
 function! netrw_ext#OpenTerm()
     let l:term_buf = get(term_list(), 0, -1)
     if l:term_buf == -1
+        let l:main_win = netrw_ext#FindMainWindow()
 
-
-        let l:main_win = 0          " Finds The 'Main' Window
-        for l:w in range(1, winnr('$'))
-            let l:b = winbufnr(l:w)
-            if getbufvar(l:b, '&buftype') ==# '' && getbufvar(l:b, '&filetype') !=# 'netrw'
-                let l:main_win = l:w
-                break
-            endif
-        endfor
         execute l:main_win . 'wincmd w'
         execute 'below term ++rows=10'
         let l:term_buf = get(term_list(), 0, -1)
@@ -72,14 +70,8 @@ endfunction
 function! netrw_ext#OpenSplitWindow(direction)
     let l:dir = get(b:, 'netrw_curdir', getcwd())
     let l:filename = netrw#Call('NetrwGetWord')
-    let l:main_win = 0          " Finds The 'Main' Window
-    for l:w in range(1, winnr('$'))
-        let l:b = winbufnr(l:w)
-        if getbufvar(l:b, '&buftype') ==# '' && getbufvar(l:b, '&filetype') !=# 'netrw'
-            let l:main_win = l:w
-            break
-        endif
-    endfor
+    let l:main_win = netrw_ext#FindMainWindow()
+    
     execute l:main_win . 'wincmd w'
     
     if a:direction ==# "v"
@@ -133,6 +125,7 @@ function! netrw_ext#ToggleDotfiles() abort
     noautocmd call win_gotoid(l:cur_win)
 endfunction
 
+" Highlight Modified Files In Netrw
 function! netrw_ext#HighlightModifiedInNetrw() abort
   " Only run if a netrw window is actually visible on screen
   for l:winnr in range(1, winnr('$'))
