@@ -42,7 +42,6 @@ function! netrw_ext#OpenTerm()
     let l:term_buf = get(term_list(), 0, -1)
     if l:term_buf == -1
         let l:main_win = netrw_ext#FindMainWindow()
-
         execute l:main_win . 'wincmd w'
         execute 'below term ++rows=10'
         let l:term_buf = get(term_list(), 0, -1)
@@ -52,10 +51,10 @@ endfunction
 
 " Execute file in netrw
 function! netrw_ext#ExecFileInNetrw()
-    let l:filename = netrw#Call('NetrwGetWord')
+    let l:file = netrw#Call('NetrwGetWord')
     let l:dir = get(b:, 'netrw_curdir', getcwd())
-    let l:fullpath = fnamemodify(l:dir . '/' . l:filename, ':p')
-    let l:filetype = fnamemodify(l:filename, ':e')
+    let l:fullpath = fnamemodify(l:dir . '/' . l:file, ':p')
+    let l:filetype = fnamemodify(l:file, ':e')
 
     if l:filetype ==? 'html'
         let l:winpath = trim(system('wslpath -w ' . shellescape(l:fullpath)))
@@ -63,7 +62,14 @@ function! netrw_ext#ExecFileInNetrw()
         let l:cmd = 'explorer.exe file:///' . l:winpath
         let l:term_buf = netrw_ext#OpenTerm()
         call term_sendkeys(l:term_buf, l:cmd . "\<CR>")
+    elseif l:filetype ==? 'c'
+        let l:winpath = shellescape(l:fullpath)
+        let l:fullname = fnamemodify(l:fullpath, ':r')
+        let l:cmd = 'gcc ' . l:fullpath . ' -o ' . l:fullname . ' && ' . l:fullname
+        let l:term_buf = netrw_ext#OpenTerm()
+        call term_sendkeys(l:term_buf, l:cmd . "\<CR>")
     endif
+
 endfunction
 
 " Open Split Window From netrw
