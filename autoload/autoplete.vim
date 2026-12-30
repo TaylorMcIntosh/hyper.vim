@@ -15,4 +15,3 @@ function! autoplete#AutoTabComplete()
         call feedkeys("\<C-n>", 'n')
     endif
 endfunction
-
