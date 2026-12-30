@@ -32,7 +32,6 @@ inoremap <silent> <C-s> <esc>:w<CR>
 vnoremap <silent> <C-s> <esc>:w<CR>
 
 " Toggle Terminal [ Ctrl + t ]
-nnoremap <silent> <C-t> :below term ++rows=10<CR>
 tnoremap <silent> <C-t> exit<CR>
 
 " Toggle Explore Menu [ Ctrl + a ]

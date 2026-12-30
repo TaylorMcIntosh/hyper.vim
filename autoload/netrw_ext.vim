@@ -35,7 +35,17 @@ endfunction
 function! netrw_ext#OpenTerm()
     let l:term_buf = get(term_list(), 0, -1)
     if l:term_buf == -1
-        execute 'wincmd w'
+
+
+        let l:main_win = 0          " Finds The 'Main' Window
+        for l:w in range(1, winnr('$'))
+            let l:b = winbufnr(l:w)
+            if getbufvar(l:b, '&buftype') ==# '' && getbufvar(l:b, '&filetype') !=# 'netrw'
+                let l:main_win = l:w
+                break
+            endif
+        endfor
+        execute l:main_win . 'wincmd w'
         execute 'below term ++rows=10'
         let l:term_buf = get(term_list(), 0, -1)
     endif
