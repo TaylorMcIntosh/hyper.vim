@@ -28,8 +28,8 @@ vnoremap <silent> <A-C-Up>   :m '<-2<CR>gv=gv
 
 " Save [ Ctrl + s ]
 nnoremap <silent> <C-s> :w<CR>
-inoremap <silent> <C-s> <esc>:w<CR>i
-vnoremap <silent> <C-s> <esc>:w<CR>v
+inoremap <silent> <C-s> <esc>:w
+vnoremap <silent> <C-s> <esc>:w
 
 " Toggle Terminal [ Ctrl + t ]
 nnoremap <silent> <C-t> :below term ++rows=10<CR>
