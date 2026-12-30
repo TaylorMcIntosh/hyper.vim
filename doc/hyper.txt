@@ -12,6 +12,7 @@ CONTENTS                                        *HyperContents*
     1: Usage ........... |HyperUsage|
     2: Mappings ........ |HyperMaps|
         2.1: Netrw ..... |HyperNetrw|
+        2.2: Misc ...... |HyperMisc|
     3: Configuration ... |HyperConfig|
     4: License ......... |HyperLicense|
     5: Bugs ............ |HyperBugs|
@@ -32,6 +33,37 @@ Section 2: Mappings                                 *HyperMaps*
 
 The <Leader> key for hyper.vim is mapped to the spacebar.
 
+-------------------------------------------------------------
+Section 2.1: Netrw Explore Tree                    *HyperNetrw*
+
+Basic Remaps ->
+      Keysbinds such as %, a, s, and v have all been altered
+      to work as expected within |hyper.vim|. 
+
+      % will open the new file in the main window.
+
+      a will toggle the dotfile visibility in the netrw 
+      explorer tree.
+
+      s will open the highlighted file in a horizontal split.
+
+      v will open the highlighted file in a vertical split.
+
+      t will open the highlighted file in a new tab.
+
+Toggle Tree Window ->
+<C-a> will toggle the left netrw tree window open / closed.
+      This works in Insert / Visual / Normal modes.
+
+--------------------------------------------------------------
+Section 2.2: Misc                                    *HyperMisc*
+
+Basic Remaps ->
+      Brackets and Quotations will autoclose and place the 
+      cursor in the middle of the two.
+
+      o & O will escape automatically
+
 Save File ->
 <C-s> will save the file in the focused window. Works in
       Insert / Visual / Normal modes.
@@ -41,16 +73,20 @@ Toggle Terminal Window ->
       If pressed while the focused window is a termianl, that
       terminal will close instead.
 
--------------------------------------------------------------
-Section 2.1: Netrw Explore Tree
-
-Toggle Tree Window ->
-<C-a> will toggle the left netrw tree window open / closed.
+Close Tab ->
+<C-c> will close the current tab.
       This works in Insert / Visual / Normal modes.
 
-Toggle Dot Files ->
-<C-d> will toggle the visibility of dot files when the netrw
-      tree is the focused window.
+Navigating Tabs ->
+<Leader> + 1-9 will go to the appropriate tab.
+<Leader> + 0 will go to the last tab.
+
+Moving Lines ->
+<C-A-up> will move the current line up one
+         This works in Insert / Visual / Normal modes.
+
+<C-A-down> will move the current line down one
+           This works in Insert / Visual / Normal modes.
 
 =============================================================
 Section 3: Configuration                          *HyperConfig*
