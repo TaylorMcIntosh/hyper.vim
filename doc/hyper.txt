@@ -9,20 +9,48 @@
 =============================================================
 CONTENTS                                        *HyperContents*
 
-    1. Usage ........... |HyperUsage|
-    2. Mappings ........ |HyperMaps|
-    3. Configuration ... |HyperConfig|
-    4. License ......... |HyperLicense|
-    5. Bugs ............ |HyperBugs|
-    6. Contributing .... |HyperContributing|
-    7. Changelog ....... |HyperChangelog|
-    8. Credits ......... |HyperCredits|
+    1: Usage ........... |HyperUsage|
+    2: Mappings ........ |HyperMaps|
+        2.1: Netrw ..... |HyperNetrw|
+    3: Configuration ... |HyperConfig|
+    4: License ......... |HyperLicense|
+    5: Bugs ............ |HyperBugs|
+    6: Contributing .... |HyperContributing|
+    7: Changelog ....... |HyperChangelog|
+    8: Credits ......... |HyperCredits|
 
 =============================================================
 Section 1: Usage                                   *HyperUsage*
 
+hyper.vim started as a simple tag completion script for html
+files, though snowballed into a small window manager with
+other small functionalities related to syntax highlighting,
+code completion, and code snippets.
+
 =============================================================
 Section 2: Mappings                                 *HyperMaps*
+
+The <Leader> key for hyper.vim is mapped to the spacebar.
+
+Save File ->
+<C-s> will save the file in the focused window. Works in
+      Insert / Visual / Normal modes.
+
+Toggle Terminal Window ->
+<C-t> will open a terminal at the bottom of the focused window.
+      If pressed while the focused window is a termianl, that
+      terminal will close instead.
+
+-------------------------------------------------------------
+Section 2.1: Netrw Explore Tree
+
+Toggle Tree Window ->
+<C-a> will toggle the left netrw tree window open / closed.
+      This works in Insert / Visual / Normal modes.
+
+Toggle Dot Files ->
+<C-d> will toggle the visibility of dot files when the netrw
+      tree is the focused window.
 
 =============================================================
 Section 3: Configuration                          *HyperConfig*

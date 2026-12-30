@@ -11,7 +11,7 @@ autocmd BufWritePost * redraw | echo "Saved: " . expand('%:t')
 autocmd FileType netrw nnoremap <buffer> s <CMD>call netrw_ext#OpenSplitWindow("s")<CR>
 autocmd FileType netrw nnoremap <buffer> v <CMD>call netrw_ext#OpenSplitWindow("v")<CR>
 autocmd FileType netrw nnoremap <silent><buffer> % :call netrw_ext#CreateFileInMain()<CR>
-autocmd FileType netrw nnoremap <silent><buffer> a :call netrw_ext#ToggleDotfiles()<CR>
+autocmd FileType netrw nnoremap <silent><buffer> <C-d> :call netrw_ext#ToggleDotfiles()<CR>
 
 autocmd FileType netrw let g:netrw_chgwin = 2
 autocmd FileType netrw setlocal statusline=\ 
